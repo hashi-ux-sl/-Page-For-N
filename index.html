@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<title>පණිවිඩයක්</title>
+<meta name="claude:search" content="A calm, minimal Sinhala letter-style message card on a soft background, signed H.M. Below the letter is an optional reply box with a submit button and a gentle confirmation message. Similar to a digital handwritten note or heartfelt message page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eef1ee; --card:#fbfaf6; --ink:#38403d; --muted:#7b857f; --line:#dde3dd;
+  --accent:#6f8f82; --accent-ink:#ffffff; --field:#ffffff; --shadow:0 10px 40px rgba(60,80,70,.10);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1f1d; --card:#232a27; --ink:#e3e8e4; --muted:#93a099; --line:#34403a;
+    --accent:#86a899; --accent-ink:#17201c; --field:#1c2220; --shadow:0 10px 40px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1f1d; --card:#232a27; --ink:#e3e8e4; --muted:#93a099; --line:#34403a;
+  --accent:#86a899; --accent-ink:#17201c; --field:#1c2220; --shadow:0 10px 40px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Noto Sans Sinhala','Iskoola Pota','Nirmala UI',system-ui,sans-serif;
+  line-height:2; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:640px; margin:0 auto; padding:40px 18px 56px}
+.letter{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  box-shadow:var(--shadow); padding:44px 40px;
+}
+.letter p{margin:0 0 1.4em; font-size:1.05rem; font-weight:400}
+.letter .sign{margin:2em 0 0; text-align:right; color:var(--muted); letter-spacing:.04em}
+.reply{margin-top:28px; padding:0 4px}
+.reply .note{color:var(--muted); font-size:.92rem; line-height:1.9; margin:0 0 14px}
+textarea{
+  width:100%; min-height:130px; resize:vertical; padding:14px 16px;
+  font:inherit; font-size:1rem; line-height:1.9; color:var(--ink);
+  background:var(--field); border:1px solid var(--line); border-radius:10px;
+}
+textarea:focus,button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+textarea::placeholder{color:var(--muted); opacity:.8}
+.row{display:flex; align-items:center; gap:14px; margin-top:12px; flex-wrap:wrap}
+button{
+  font:inherit; font-size:.98rem; padding:9px 26px; border:0; border-radius:999px;
+  background:var(--accent); color:var(--accent-ink); cursor:pointer;
+}
+button:disabled{opacity:.6; cursor:default}
+.status{font-size:.95rem; color:var(--muted); line-height:1.8}
+.thanks{
+  display:none; padding:18px 20px; border:1px solid var(--line); border-radius:10px;
+  background:var(--card); line-height:1.9;
+}
+@media (max-width:520px){
+  .wrap{padding:22px 12px 40px}
+  .letter{padding:30px 22px}
+  .letter p{font-size:1rem}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <article class="letter">
+    <p>Please, මම හිතනවා ඔයා මේක කියවයි කියලා.</p>
+    <p>මේ ගැන මම ඔයාට ගොඩක් කාලයක් තිස්සෙ කියන්න හිතාගෙන හිටියෙ, ඒත් මට ඒක කියන්න බැරි උනා.</p>
+    <p>සාමාන්‍ය පෙළ කාලයෙ ඉදලා වගේ තමයි ඔයාට මම කැමැත්තෙන් හිටියෙ. අදටත් ඒකෙ වෙනසක් නෑ.</p>
+    <p>Please, මම ගැන වැරදියට හිතන්න එපා. ඔයා අකමැති නම් කමක් නෑ, මං ඔයාට බලපෑම් කරන්නෙ නෑ.</p>
+    <p>ඔයාට ඕනිතරම් කාලයක් අරගෙන හිතලා බලලා උත්තරයක් දෙන්න.</p>
+    <p>ඒත් ඔයා අකමැති උනත් මාත් එක්ක තරහ වෙන්න නම් එපා. අකමැති නම් අපි සාමාන්‍ය යාලුවො වගේ හිටපු විදිහටම ඉමු.</p>
+    <p class="sign">— H.M</p>
+  </article>
+
+  <section class="reply" aria-label="පිළිතුරු පෙට්ටිය">
+    <form id="replyForm" novalidate>
+      <p class="note">පිළිතුරක් ලියන එක සම්පූර්ණයෙන්ම අවශ්‍ය නැහැ. ඔයාට ඕන නම් විතරක් ලියන්න.</p>
+      <label for="msg" style="position:absolute;left:-9999px">ඔබේ පණිවිඩය</label>
+      <textarea id="msg" name="message" placeholder="ඔයාට කියන්න ඕන දේ මෙතන ලියන්න…"></textarea>
+      <div class="row">
+        <button type="submit" id="send">යවන්න</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <div class="thanks" id="thanks" role="status">ස්තූතියි, ඔයාගේ පණිවිඩය යැව්වා. කියවන්න කාලය වෙන් කළාට පින්.</div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var ENDPOINT = 'YOUR_FORM_ENDPOINT_URL';
+  var form = document.getElementById('replyForm');
+  var msg = document.getElementById('msg');
+  var btn = document.getElementById('send');
+  var status = document.getElementById('status');
+  var thanks = document.getElementById('thanks');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = msg.value.trim();
+    if(!text){
+      status.textContent = 'යවන්න පෙර පණිවිඩයක් ලියන්න. නැත්නම් ඒක අවශ්‍ය නැහැ, කමක් නෑ.';
+      return;
+    }
+    btn.disabled = true;
+    status.textContent = 'යවමින් පවතී…';
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({message: text})
+    }).then(function(res){
+      if(!res.ok) throw new Error('bad status');
+      form.style.display = 'none';
+      thanks.style.display = 'block';
+    }).catch(function(){
+      btn.disabled = false;
+      status.textContent = 'දැන් යවන්න බැරි වුණා. ටිකකින් නැවත උත්සාහ කරන්න.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
